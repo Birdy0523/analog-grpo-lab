@@ -1,0 +1,4 @@
+*.py text eol=lf
+pipeline/ngspice text eol=lf
+*.png binary
+*.csv text eol=lf

@@ -1,0 +1,10 @@
+circuit,seed,design_id,calls,delta_reward_50,last50_pm_pct,readable,pm_pass,reward_pass,worst_corner,worst_reward,verdict
+amp_acbc,42,ac5fe8d4ba12bcc89fa1,49097,3.59341,64.0,21,21,0,fs_1v62_125C,-0.650367829961694,below_target
+amp_affc,42,81f51fb049c20ed3bfa5,36830,4.12769,40.5,21,21,0,fs_1v62_125C,-1.3813427236704765,below_target
+amp_dfcfc1,42,6ab8e0b24fbb77deff88,65685,0.48394,31.5,21,21,0,fs_1v98_125C,-2.3688934929801455,below_target
+amp_dfcfc2,42,ec31cd97c8daebdc9295,59552,1.19153,48.5,21,21,0,fs_1v98_-25C,-1.712243197728719,below_target
+amp_nmcf,42,66ec99ba0b2e8d1e0a7d,15746,2.40226,1.75,21,21,0,fs_1v62_125C,-2.915415460833494,below_target
+amp_nmcnr,42,2611c87a03371f886e13,64760,3.75263,71.25,20,20,3,,,review
+amp_pfc,42,c800056c3c577b37926d,59372,5.86475,86.25,0,0,0,,,review
+amp_raffc,42,743db844a472dc969bee,58668,1.15991,45.0,21,21,1,ss_1v62_-25C,-1.4558142654285742,below_target
+amp_nmcf,43,01f780c933ebb458381b,51854,1.87674,34.75,21,21,0,ss_1v62_-25C,-1.0765856958622801,below_target

@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+work/
+*.pt
+*.pth
+*.pkl
+*.log
+*.zip
+*.tar.gz
+.env
+/summary.csv
+/paired.csv
+/AnalogGym-Opt/
+.DS_Store

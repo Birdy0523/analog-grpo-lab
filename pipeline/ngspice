@@ -1,0 +1,10 @@
+#!/bin/bash
+if [[ "$1" == "-v" || "$1" == "--version" ]]; then exec "$REAL_NGSPICE" "$@"; fi
+: "${AG_COUNT:?missing counter path}"
+id="$BASHPID"
+phase="${AG_PHASE:-unclassified}"
+printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$EPOCHREALTIME" "$id" "$phase" "${AG_CIRCUIT:-}" "$PWD" "$*" >> "$AG_COUNT.calls"
+"$REAL_NGSPICE" "$@"
+rc=$?
+printf '%s\t%s\t%s\t%s\n' "$EPOCHREALTIME" "$id" "$phase" "$rc" >> "$AG_COUNT.exits"
+exit "$rc"

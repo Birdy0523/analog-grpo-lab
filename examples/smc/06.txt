@@ -1,0 +1,86 @@
+06 修正 ngspice 模型库路径并导出四组 AC 扫频点
+
+cd "$HOME/AnalogGym-Opt-lab"
+source ./env.sh
+spinit="$SPICE_LIB_DIR/scripts/spinit"
+cm_dir="$PWD/runtime/ngspice/usr/lib/x86_64-linux-gnu/ngspice"
+if grep -qE '^[[:space:]]*codemodel /usr/lib/' "$spinit"; then
+  sed -i.before-path-fix \
+    "/^[[:space:]]*codemodel /s|/usr/lib/x86_64-linux-gnu/ngspice/|$cm_dir/|" "$spinit"
+fi
+grep '^[[:space:]]*codemodel ' "$spinit"
+
+audit_dir=$(mktemp -d "$PWD/ac-diagnosis.XXXXXX")
+for corner in tt fs_1v62_125C fs_1v98_125C sf_1v62_125C; do
+  src="$PWD/simulation_output/action_0/$corner/AMP_SMC_ACDC.cir"
+  dst="$audit_dir/$corner"
+  mkdir "$dst"
+  awk '
+    { print }
+    /^[[:space:]]*ac[[:space:]]+dec[[:space:]]/ {
+      print "let audit_gain_db = vdb(opout)"
+      print "wrdata ac_curve.dat audit_gain_db"
+    }
+  ' "$src" > "$dst/diagnostic.cir"
+  (cd "$dst" && ngspice -b -o ACDC.log diagnostic.cir)
+done
+printf '诊断目录 %s\n' "$audit_dir"
+
+原始运行目录为 ac-diagnosis.m5PgzF。上面输出的 ac_curve.dat 中，第一列为频率（Hz），第二列为幅值（dB）。实验中使用 awk 得到曲线最值和 |增益|<1e-6 dB 的采样点数量。
+
+07 控制变量比较 Sparse 和 KLU，并单改测试电容
+
+check_dir=$(mktemp -d "$audit_dir/solver-check.XXXXXX")
+for corner in tt fs_1v62_125C; do
+  for solver in sparse klu; do
+    work="$check_dir/${corner}_${solver}"
+    mkdir "$work"
+    awk -v solver="$solver" '{print} NR == 1 {print ".options " solver}' \
+      "$audit_dir/$corner/diagnostic.cir" > "$work/probe.cir"
+    (cd "$work" && ngspice -b -o ACDC.log probe.cir && \
+      grep -Ei 'dcgain_|gain_bandwidth_product_|phase_margin|singular|converg|direct linear solver' ACDC.log)
+  done
+done
+
+probe_dir=$(mktemp -d "$audit_dir/cin-check.XXXXXX")
+for corner in tt fs_1v62_125C; do
+  for solver in sparse klu; do
+    work="$probe_dir/${corner}_${solver}"
+    mkdir "$work"
+    sed -e "2i .options $solver" \
+      -e 's/^Cin opout_dc signal_in 1T$/Cin opout_dc signal_in 1m/' \
+      "$audit_dir/$corner/diagnostic.cir" > "$work/probe.cir"
+    (cd "$work" && grep '^Cin ' probe.cir && ngspice -b -o ACDC.log probe.cir && \
+      grep -Ei 'dcgain_|gain_bandwidth_product_|phase_margin|singular|converg' ACDC.log)
+  done
+done
+
+08 检查反相端交流激励及直流工作点
+
+op_dir=$(mktemp -d "$probe_dir/op-check.XXXXXX")
+for case_name in tt_sparse tt_klu fs_1v62_125C_sparse fs_1v62_125C_klu; do
+  work="$op_dir/$case_name"
+  mkdir "$work"
+  awk '
+    { print }
+    /^ac dec / {
+      print "meas ac audit_in_low find vdb(opout_dc) at=0.1"
+      print "meas ac audit_in_1mhz find vdb(opout_dc) at=1e6"
+    }
+    /^op[[:space:]]*$/ {
+      print "set numdgt=12"
+      print "print v(opin) v(opout_dc) v(opout)"
+    }
+  ' "$probe_dir/$case_name/probe.cir" > "$work/measure.cir"
+  (cd "$work" && ngspice -b -o ACDC.log measure.cir && \
+    grep -Ei 'audit_in_|^v\((opin|opout_dc|opout)\)|dcgain_' ACDC.log)
+done
+
+09 两种 Cin 复测全部 21 个角点
+把本目录的 recheck_pvt_ac.py 放在 Ubuntu 项目根目录并运行。它复制 simulation_output/action_0 下已经生成的 21 份 AC 网表，为每一份分别指定 Sparse 和两个电容值。原始运行保存目录为 pvt-ac-recheck.mci3yz2s。
+
+cd "$HOME/AnalogGym-Opt-lab"
+source ./env.sh
+python -u ./recheck_pvt_ac.py
+
+交付附表保存了两个电容的 42 次原始结果、原始 PVT 汇总、工作点诊断和曲线逐点数值。只有最初的 PVT 脚本计算完整 reward，最后这一节复查的是交流指标。

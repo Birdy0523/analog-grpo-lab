@@ -1,0 +1,9 @@
+circuit,shipped_variable_count,yaml_variable_count,different_variables,yaml_warnings
+amp_nmcf,24,24,23,"M_M11=16 outside range [100, 500], clamped"
+amp_nmcnr,22,22,21,
+amp_acbc,33,33,0,
+amp_affc,33,33,0,
+amp_dfcfc1,30,30,30,"M_M12=4 outside range [100, 500], clamped"
+amp_dfcfc2,27,27,1,"M_M12=4 outside range [100, 500], clamped"
+amp_pfc,24,24,23,"M_M11=16 outside range [100, 500], clamped"
+amp_raffc,27,27,0,

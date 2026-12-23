@@ -1,0 +1,6 @@
+scope,calls,logical_steps,description
+completed_with_audits,461564,4500,9 runs including initialization and final evaluation and 9 independent audits
+baseline,32,0,8 circuits with two TT baselines
+check_step10,42,0,early NMCF seed 42 replay
+interrupted_nmcnr_42,21048,0,discarded 174 steps retained only for call accounting
+partial_nmcnr_43,2134,23,23 steps logged and 20 checkpointed - reconciled by exit IDs

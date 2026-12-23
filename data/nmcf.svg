@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 750" role="img">
+<title>NMCF absolute environment rewards by seed and corner</title>
+<rect width="900" height="750" fill="#fafbfc"/>
+<g font-family="system-ui,sans-serif" fill="#152b3d">
+<text x="30" y="44" font-size="26" font-weight="700">NMCF  /  Environment reward by corner</text>
+<text x="31" y="77" font-size="16">Seed 43 scores higher in 21/21 conditions. Target ≥ 0.</text>
+<text x="645" y="77" font-size="17" fill="#ab4809">● 42</text>
+<text x="743" y="77" font-size="17" fill="#006e69">● 43</text>
+<path d="M205.0 120V710" stroke="#dce2e8"/>
+<text x="205.0" y="111" text-anchor="middle">-3</text>
+<path d="M361.2 120V710" stroke="#dce2e8"/>
+<text x="361.2" y="111" text-anchor="middle">-2</text>
+<path d="M517.5 120V710" stroke="#dce2e8"/>
+<text x="517.5" y="111" text-anchor="middle">-1</text>
+<path d="M673.8 120V710" stroke="#465a6b"/>
+<text x="673.8" y="111" text-anchor="middle">0</text>
+<path d="M830.0 120V710" stroke="#dce2e8"/>
+<text x="830.0" y="111" text-anchor="middle">1</text>
+<text x="31" y="140" font-size="15">tt_nominal</text>
+<path d="M350.2 135H550.7" stroke="#a2b1bd" stroke-width="2"/>
+<circle cx="350.2" cy="135" r="5" fill="#ab4809"/>
+<circle cx="550.7" cy="135" r="5" fill="#006e69"/>
+<text x="31" y="168" font-size="15">ff_1v62_-25C</text>
+<path d="M391.5 163H547.6" stroke="#a2b1bd" stroke-width="2"/>
+<circle cx="391.5" cy="163" r="5" fill="#ab4809"/>
+<circle cx="547.6" cy="163" r="5" fill="#006e69"/>
+<text x="31" y="196" font-size="15">ff_1v62_125C</text>
+<path d="M346.0 191H539.7" stroke="#a2b1bd" stroke-width="2"/>
+<circle cx="346.0" cy="191" r="5" fill="#ab4809"/>
+<circle cx="539.7" cy="191" r="5" fill="#006e69"/>
+<text x="31" y="224" font-size="15">ff_1v98_-25C</text>
+<path d="M277.4 219H547.2" stroke="#a2b1bd" stroke-width="2"/>
+<circle cx="277.4" cy="219" r="5" fill="#ab4809"/>
+<circle cx="547.2" cy="219" r="5" fill="#006e69"/>
+<text x="31" y="252" font-size="15">ff_1v98_125C</text>
+<path d="M364.4 247H544.3" stroke="#a2b1bd" stroke-width="2"/>
+<circle cx="364.4" cy="247" r="5" fill="#ab4809"/>
+<circle cx="544.3" cy="247" r="5" fill="#006e69"/>
+<text x="31" y="280" font-size="15">fs_1v62_-25C</text>
+<path d="M388.1 275H536.7" stroke="#a2b1bd" stroke-width="2"/>
+<circle cx="388.1" cy="275" r="5" fill="#ab4809"/>
+<circle cx="536.7" cy="275" r="5" fill="#006e69"/>
+<text x="31" y="308" font-size="15">fs_1v62_125C</text>
+<path d="M218.2 303H538.4" stroke="#a2b1bd" stroke-width="2"/>
+<circle cx="218.2" cy="303" r="5" fill="#ab4809"/>
+<circle cx="538.4" cy="303" r="5" fill="#006e69"/>
+<text x="31" y="336" font-size="15">fs_1v98_-25C</text>
+<path d="M405.5 331H548.2" stroke="#a2b1bd" stroke-width="2"/>
+<circle cx="405.5" cy="331" r="5" fill="#ab4809"/>
+<circle cx="548.2" cy="331" r="5" fill="#006e69"/>
+<text x="31" y="364" font-size="15">fs_1v98_125C</text>
+<path d="M238.9 359H558.0" stroke="#a2b1bd" stroke-width="2"/>
+<circle cx="238.9" cy="359" r="5" fill="#ab4809"/>
+<circle cx="558.0" cy="359" r="5" fill="#006e69"/>
+<text x="31" y="392" font-size="15">sf_1v62_-25C</text>
+<path d="M312.8 387H522.9" stroke="#a2b1bd" stroke-width="2"/>
+<circle cx="312.8" cy="387" r="5" fill="#ab4809"/>
+<circle cx="522.9" cy="387" r="5" fill="#006e69"/>
+<text x="31" y="420" font-size="15">sf_1v62_125C</text>
+<path d="M335.8 415H543.8" stroke="#a2b1bd" stroke-width="2"/>
+<circle cx="335.8" cy="415" r="5" fill="#ab4809"/>
+<circle cx="543.8" cy="415" r="5" fill="#006e69"/>
+<text x="31" y="448" font-size="15">sf_1v98_-25C</text>
+<path d="M406.2 443H562.4" stroke="#a2b1bd" stroke-width="2"/>
+<circle cx="406.2" cy="443" r="5" fill="#ab4809"/>
+<circle cx="562.4" cy="443" r="5" fill="#006e69"/>
+<text x="31" y="476" font-size="15">sf_1v98_125C</text>
+<path d="M314.5 471H608.8" stroke="#a2b1bd" stroke-width="2"/>
+<circle cx="314.5" cy="471" r="5" fill="#ab4809"/>
+<circle cx="608.8" cy="471" r="5" fill="#006e69"/>
+<text x="31" y="504" font-size="15">ss_1v62_-25C</text>
+<path d="M341.5 499H505.5" stroke="#a2b1bd" stroke-width="2"/>
+<circle cx="341.5" cy="499" r="5" fill="#ab4809"/>
+<circle cx="505.5" cy="499" r="5" fill="#006e69"/>
+<text x="31" y="532" font-size="15">ss_1v62_125C</text>
+<path d="M334.2 527H558.8" stroke="#a2b1bd" stroke-width="2"/>
+<circle cx="334.2" cy="527" r="5" fill="#ab4809"/>
+<circle cx="558.8" cy="527" r="5" fill="#006e69"/>
+<text x="31" y="560" font-size="15">ss_1v98_-25C</text>
+<path d="M276.6 555H574.0" stroke="#a2b1bd" stroke-width="2"/>
+<circle cx="276.6" cy="555" r="5" fill="#ab4809"/>
+<circle cx="574.0" cy="555" r="5" fill="#006e69"/>
+<text x="31" y="588" font-size="15">ss_1v98_125C</text>
+<path d="M364.8 583H585.8" stroke="#a2b1bd" stroke-width="2"/>
+<circle cx="364.8" cy="583" r="5" fill="#ab4809"/>
+<circle cx="585.8" cy="583" r="5" fill="#006e69"/>
+<text x="31" y="616" font-size="15">tt_1v62_-25C</text>
+<path d="M382.6 611H549.0" stroke="#a2b1bd" stroke-width="2"/>
+<circle cx="382.6" cy="611" r="5" fill="#ab4809"/>
+<circle cx="549.0" cy="611" r="5" fill="#006e69"/>
+<text x="31" y="644" font-size="15">tt_1v62_125C</text>
+<path d="M338.4 639H548.1" stroke="#a2b1bd" stroke-width="2"/>
+<circle cx="338.4" cy="639" r="5" fill="#ab4809"/>
+<circle cx="548.1" cy="639" r="5" fill="#006e69"/>
+<text x="31" y="672" font-size="15">tt_1v98_-25C</text>
+<path d="M277.4 667H570.6" stroke="#a2b1bd" stroke-width="2"/>
+<circle cx="277.4" cy="667" r="5" fill="#ab4809"/>
+<circle cx="570.6" cy="667" r="5" fill="#006e69"/>
+<text x="31" y="700" font-size="15">tt_1v98_125C</text>
+<path d="M363.6 695H564.8" stroke="#a2b1bd" stroke-width="2"/>
+<circle cx="363.6" cy="695" r="5" fill="#ab4809"/>
+<circle cx="564.8" cy="695" r="5" fill="#006e69"/>
+</g></svg>

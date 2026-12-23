@@ -1,0 +1,70 @@
+02 默认尺寸与 M_C0 单变量实验
+在 simulation_files 下制作各自的网表副本，使原相对 PDK 路径可以解析。
+
+cd "$HOME/AnalogGym-Opt-lab"
+source ./env.sh
+base="$PWD/simulation_files/amp_smc"
+practice=$(mktemp -d "$PWD/simulation_files/amp_smc_practice.XXXXXX")
+cp -a "$base/." "$practice/"
+cd "$practice"
+grep -nE '^[[:space:]]*(\.include|meas ac)' AMP_SMC_ACDC.cir
+ngspice -b -o ACDC.log AMP_SMC_ACDC.cir
+echo $?
+grep -E '^[[:space:]]*(dcgain_|gain_bandwidth_product_|phase_margin)[[:space:]]*=' ACDC.log
+grep -nE '^(VVISR|tran |meas tran |let sr_)' AMP_SMC_Tran.cir
+ngspice -b -o Tran.log AMP_SMC_Tran.cir
+echo $?
+grep -E '^[[:space:]]*sr_(rise|fall)[[:space:]]*=' Tran.log
+
+cd "$HOME/AnalogGym-Opt-lab"
+double=$(mktemp -d "$PWD/simulation_files/amp_smc_c0x6.XXXXXX")
+cp -a "$practice/." "$double/"
+cd "$double"
+sed -i 's/^\.param M_C0=3$/.param M_C0=6/' AMP_SMC_vars.spice
+diff -u "$practice/AMP_SMC_vars.spice" AMP_SMC_vars.spice
+ngspice -b -o ACDC.log AMP_SMC_ACDC.cir
+grep -E '^[[:space:]]*(dcgain_|gain_bandwidth_product_|phase_margin)[[:space:]]*=' ACDC.log
+ngspice -b -o Tran.log AMP_SMC_Tran.cir
+grep -E '^[[:space:]]*sr_(rise|fall)[[:space:]]*=' Tran.log
+
+真实目录名为 amp_smc_practice.CE1cx1 和 amp_smc_c0x6.5lLcXl。原始日志、变量文件和 AMP_SMC_tran.dat 可在 raw/simulation_files/ 中找到。diff 的退出码 1 表示找到了差异。
+
+cd "$HOME/AnalogGym-Opt-lab"
+source ./env.sh
+python tools/evaluate_design.py --circuit amp_smc
+python tools/evaluate_design.py --circuit amp_smc --vars M_C0=6
+
+03 三步 TT GRPO
+
+run_log=$(mktemp "$PWD/grpo_amp_smc_tt_XXXXXX.log")
+python -u main_AMP_grpo.py --circuit amp_smc --steps 3 --pvt-mode tt 2>&1 | tee "$run_log"
+train_status=${PIPESTATUS[0]}
+printf '训练退出状态 %s\n日志文件 %s\n' "$train_status" "$run_log"
+grep 'PM Feasible Rate' "$run_log"
+
+run_dir="$PWD/training_saves/grpo_amp_smc_20261201-170742"
+grep '^#' "$run_dir/recommended_candidates_tt/recommended_candidates.txt"
+
+实际训练退出状态为 0。随后一次粘贴的 grep 前出现了终端控制字符，触发 Python encodings 报错。重输 grep 后成功读取数据。该报错发生在训练完成之后。
+
+04 导出候选尺寸并独立 TT 复测
+把本目录的 export_candidate.py 复制到 Ubuntu 项目根目录，再执行下面的命令。脚本读取 recommendation 的第一条记录，并按 YAML 的顺序为 23 个实际值加上变量名。
+
+python ./export_candidate.py "$run_dir"
+python tools/evaluate_design.py --circuit amp_smc --vars-file "$run_dir/candidate_1_params.json" | tee "$run_dir/candidate_1_tt.log"
+
+05 修正 PVT 网表生成并第一次评估
+AmpEnv.py 在 TT 的四个有温度和电压偏移的角点跳过了替换。修正如下，备份保留在 AmpEnv.py.pvt-backup。上游源文件不在本仓库分发。
+
+grep -qF "if proc != 'tt':" AmpEnv.py && sed -i.pvt-backup \
+  "s/if proc != 'tt':/if volt is not None and temp is not None:/" AmpEnv.py
+diff -u AmpEnv.py.pvt-backup AmpEnv.py
+python -u ./verify_candidate_pvt.py "$run_dir" | tee "$run_dir/candidate_1_pvt.log"
+
+此脚本与 export_candidate.py 一样从项目根目录运行。完成后，原始评价与网表位于 simulation_output/action_0。再次调用环境构造会重建 simulation_output，应先保留需要用的网表和日志。PVT 的最后一行 Lowest reward 是未更改交流夹具时的综合分数。
+
+for corner in tt fs_1v62_125C fs_1v98_125C sf_1v62_125C; do
+  printf '\n--- %s ---\n' "$corner"
+  grep -Ei 'dcgain_|gain_bandwidth_product_|phase_margin|error|converg|singular' \
+    "simulation_output/action_0/$corner/ACDC.log"
+done

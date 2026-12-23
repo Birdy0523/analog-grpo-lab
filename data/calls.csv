@@ -1,0 +1,10 @@
+circuit,seed,init,train,final,audit
+amp_acbc,42,2,46433,2620,42
+amp_affc,42,2,34166,2620,42
+amp_dfcfc1,42,2,63021,2620,42
+amp_dfcfc2,42,2,56888,2620,42
+amp_nmcf,42,2,13082,2620,42
+amp_nmcf,43,2,49190,2620,42
+amp_nmcnr,42,2,62096,2620,42
+amp_pfc,42,2,56708,2620,42
+amp_raffc,42,2,56004,2620,42
